@@ -1,0 +1,89 @@
+.profile-page-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem 3.5rem;
+  flex: 1;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  padding: 2.5rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.profile-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.profile-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-body);
+}
+
+.profile-input {
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.profile-input:focus {
+  background: #ffffff;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.14);
+}
+
+.profile-save-btn {
+  width: 100%;
+  background: var(--gradient-primary);
+  color: #ffffff;
+  padding: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.profile-save-btn:hover {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.45);
+}

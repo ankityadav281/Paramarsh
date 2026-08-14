@@ -1,0 +1,39 @@
+.profile-avatar-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.profile-avatar-circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 2.5px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.profile-avatar-circle:hover {
+  transform: scale(1.04);
+  border-color: var(--primary-500);
+}
+
+.change-avatar-btn {
+  background: transparent;
+  color: var(--primary-600);
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.change-avatar-btn:hover {
+  color: var(--primary-700);
+  text-decoration: underline;
+}

@@ -1,0 +1,96 @@
+.profile-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+}
+
+.profile-toggle-label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-toggle-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-body);
+}
+
+.role-locked-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  border: 1px solid #e2e8f0;
+}
+
+.switch-control {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.switch-control.disabled {
+  cursor: not-allowed;
+}
+
+.switch-control input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #cbd5e1;
+  border-radius: var(--radius-full);
+  transition: 0.3s;
+}
+
+.switch-slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+}
+
+.switch-control input:checked + .switch-slider {
+  background-color: #10b981;
+}
+
+.switch-control input:checked + .switch-slider:before {
+  transform: translateX(22px);
+}
+
+.switch-control.disabled .switch-slider,
+.switch-control input:disabled + .switch-slider {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.role-notice-hint {
+  font-size: 0.76rem;
+  color: var(--text-light);
+  margin-top: -0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.doctor-profile-expand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  animation: fadeIn 0.25s ease-out;
+}

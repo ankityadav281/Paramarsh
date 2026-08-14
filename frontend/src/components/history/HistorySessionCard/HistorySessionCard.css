@@ -1,0 +1,101 @@
+.history-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 10px 25px -5px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(226, 232, 240, 0.75);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.history-card:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: #bfdbfe;
+  box-shadow: 
+    0 20px 40px -10px rgba(59, 130, 246, 0.1),
+    0 0 0 1px rgba(191, 219, 254, 0.9);
+}
+
+.history-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.history-item-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.history-item-edit-input {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid var(--primary-500);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: #ffffff;
+}
+
+.history-item-preview {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.history-item-time {
+  font-size: 0.76rem;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.history-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: 1rem;
+}
+
+.history-action-btn {
+  background: rgba(241, 245, 249, 0.8);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.history-action-btn.edit {
+  color: #f97316;
+}
+
+.history-action-btn.edit:hover {
+  background: #fff7ed;
+  border-color: #ffedd5;
+  transform: scale(1.08);
+}
+
+.history-action-btn.delete {
+  color: #64748b;
+}
+
+.history-action-btn.delete:hover {
+  background: #fef2f2;
+  border-color: #fee2e2;
+  color: #ef4444;
+  transform: scale(1.08);
+}

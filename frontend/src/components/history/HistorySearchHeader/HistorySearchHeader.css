@@ -1,0 +1,44 @@
+.history-header {
+  margin-bottom: 1.75rem;
+}
+
+.history-title {
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+  margin-bottom: 0.35rem;
+}
+
+.history-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.history-search-wrap {
+  margin-bottom: 1.75rem;
+}
+
+.history-search-input {
+  width: 100%;
+  padding: 0.95rem 1.4rem;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: var(--radius-lg);
+  color: var(--text-main);
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.history-search-input:focus {
+  background: #ffffff;
+  border-color: var(--primary-500);
+  box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15), 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.history-search-input::placeholder {
+  color: var(--text-light);
+}
