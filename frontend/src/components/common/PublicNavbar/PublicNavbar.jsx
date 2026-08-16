@@ -38,6 +38,9 @@ export default function PublicNavbar({ currentUser }) {
 
   const isActive = (path) => location.pathname === path;
 
+  const isLoginPage = location.pathname === '/login';
+  const isSignupPage = location.pathname === '/signup' || location.pathname === '/register';
+
   return (
     <header className={`public-header ${scrolled ? 'scrolled' : ''}`}>
       <div className="public-nav-container">
@@ -87,14 +90,18 @@ export default function PublicNavbar({ currentUser }) {
             </button>
           ) : (
             <>
-              <Link to="/login" className="btn-signin">
-                <LogIn size={16} />
-                <span>Sign In</span>
-              </Link>
-              <Link to="/signup" className="btn-signup">
-                <User size={16} />
-                <span>Create Account</span>
-              </Link>
+              {!isLoginPage && (
+                <Link to="/login" className="btn-signin">
+                  <LogIn size={16} />
+                  <span>Sign In</span>
+                </Link>
+              )}
+              {!isSignupPage && (
+                <Link to="/signup" className="btn-signup">
+                  <User size={16} />
+                  <span>Create Account</span>
+                </Link>
+              )}
             </>
           )}
         </div>
@@ -156,20 +163,24 @@ export default function PublicNavbar({ currentUser }) {
             </>
           ) : (
             <div className="mobile-auth-buttons">
-              <Link
-                to="/login"
-                className="mobile-cta-btn secondary"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Sign In
-              </Link>
-              <Link
-                to="/signup"
-                className="mobile-cta-btn primary"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Create Account
-              </Link>
+              {!isLoginPage && (
+                <Link
+                  to="/login"
+                  className="mobile-cta-btn secondary"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Sign In
+                </Link>
+              )}
+              {!isSignupPage && (
+                <Link
+                  to="/signup"
+                  className="mobile-cta-btn primary"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Create Account
+                </Link>
+              )}
             </div>
           )}
         </div>

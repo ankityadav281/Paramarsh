@@ -1,7 +1,9 @@
 import React from 'react';
 import './AuthenticationTabs.css';
 
-export default function AuthenticationTabs({ mode, onTabChange }) {
+export default function AuthenticationTabs({ mode, onTabChange, onModeChange }) {
+  const handleChange = onTabChange || onModeChange || (() => {});
+
   return (
     <div className="auth-tab-switcher" role="tablist">
       <button
@@ -10,7 +12,7 @@ export default function AuthenticationTabs({ mode, onTabChange }) {
         aria-selected={mode === 'login'}
         aria-controls="auth-form"
         className={`auth-tab-btn ${mode === 'login' ? 'active' : ''}`}
-        onClick={() => onTabChange('login')}
+        onClick={() => handleChange('login')}
       >
         Login
       </button>
@@ -20,7 +22,7 @@ export default function AuthenticationTabs({ mode, onTabChange }) {
         aria-selected={mode === 'signup'}
         aria-controls="auth-form"
         className={`auth-tab-btn ${mode === 'signup' ? 'active' : ''}`}
-        onClick={() => onTabChange('signup')}
+        onClick={() => handleChange('signup')}
       >
         Signup
       </button>

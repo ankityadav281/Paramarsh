@@ -311,24 +311,20 @@ export default function AuthenticationPage({ initialMode = 'login', onAuthSucces
         <div className="bg-ambient-orb orb-2" />
 
         <div className="auth-card">
-          <div className="auth-brand">
-            <div className="brand-icon-wrap">
-              <Stethoscope size={22} strokeWidth={2.4} />
-            </div>
-            <span className="brand-title">PARAMARSH</span>
-          </div>
-
           <div className="auth-header">
-            <span className="auth-eyebrow">Secure health portal</span>
             <h1 className="auth-title">
               {isLogin ? 'Welcome Back 👋' : 'Create an Account ✨'}
             </h1>
             <p className="auth-subtitle">
-              {isLogin ? 'Login to continue' : 'Sign up to get started'}
+              {isLogin ? 'Login to continue to your dashboard' : 'Sign up to start your health consultation'}
             </p>
           </div>
 
-          <AuthenticationTabs mode={mode} onModeChange={handleModeSwitch} />
+          <AuthenticationTabs 
+            mode={mode} 
+            onTabChange={handleModeSwitch} 
+            onModeChange={handleModeSwitch} 
+          />
 
           {toast && (
             <div
@@ -344,10 +340,10 @@ export default function AuthenticationPage({ initialMode = 'login', onAuthSucces
 
           <form onSubmit={handleSubmit} className="auth-form" noValidate>
             {!isLogin && (
-              <div className="input-group">
+              <div className="field-group">
                 <label className="input-label">Full Name</label>
-                <div className="input-field-wrap">
-                  <User size={18} className="field-icon" />
+                <div className="input-container">
+                  <User size={18} className="input-icon" />
                   <input
                     type="text"
                     name="name"
@@ -362,10 +358,10 @@ export default function AuthenticationPage({ initialMode = 'login', onAuthSucces
               </div>
             )}
 
-            <div className="input-group">
+            <div className="field-group">
               <label className="input-label">Email</label>
-              <div className="input-field-wrap">
-                <Mail size={18} className="field-icon" />
+              <div className="input-container">
+                <Mail size={18} className="input-icon" />
                 <input
                   type="email"
                   name="email"
@@ -380,10 +376,10 @@ export default function AuthenticationPage({ initialMode = 'login', onAuthSucces
               </div>
             </div>
 
-            <div className="input-group">
+            <div className="field-group">
               <label className="input-label">Password</label>
-              <div className="input-field-wrap">
-                <Lock size={18} className="field-icon" />
+              <div className="input-container">
+                <Lock size={18} className="input-icon" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   name="password"

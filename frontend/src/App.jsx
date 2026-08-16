@@ -10,6 +10,19 @@ import ConsultationHistoryPage from './components/history/ConsultationHistoryPag
 import UserProfilePage from './components/profile/UserProfilePage/UserProfilePage';
 import AuthenticationPage from './components/authentication/AuthenticationPage/AuthenticationPage';
 
+// Scroll to top automatically whenever the route changes
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
 // Protected Route Wrapper
 function ProtectedLayout({ currentUser, onLogout, children }) {
   const location = useLocation();
@@ -90,12 +103,14 @@ function App() {
   };
 
   return (
-    <Routes>
-      {/* Public Landing & Informational Pages */}
-      <Route 
-        path="/" 
-        element={<HomePage currentUser={currentUser} />} 
-      />
+    <>
+      <ScrollToTop />
+      <Routes>
+        {/* Public Landing & Informational Pages */}
+        <Route 
+          path="/" 
+          element={<HomePage currentUser={currentUser} />} 
+        />
       <Route 
         path="/about" 
         element={<AboutPage currentUser={currentUser} />} 
@@ -195,6 +210,7 @@ function App() {
         element={<Navigate to="/" replace />} 
       />
     </Routes>
+  </>
   );
 }
 
