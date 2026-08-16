@@ -45,45 +45,16 @@ export default function ConnectDoctorsPage({ currentUser, onStartChat }) {
       try {
         const saved = localStorage.getItem('paramarsh_registered_doctors');
         const localDocs = saved ? JSON.parse(saved) : [];
-        
         localDocs.forEach((d) => {
-          const matchIdx = fetchedDocs.findIndex(
-            (existing) => (existing.email && d.email && existing.email.toLowerCase() === d.email.toLowerCase()) || 
-                          (existing.id && existing.id === d.id) ||
-                          (existing.name && d.name && existing.name.toLowerCase() === d.name.toLowerCase())
-          );
-
-          if (matchIdx !== -1) {
-            fetchedDocs[matchIdx] = {
-              ...fetchedDocs[matchIdx],
-              ...d,
-              avatar: d.avatar || fetchedDocs[matchIdx].avatar
-            };
-          } else {
+          if (!fetchedDocs.some((existing) => (existing.email && existing.email === d.email) || existing.id === d.id)) {
             fetchedDocs.push(d);
           }
         });
-
-        // Also check if current logged in user is a doctor and has an avatar
-        if (currentUser?.role?.toLowerCase() === 'doctor') {
-          const currentDocIdx = fetchedDocs.findIndex(
-            (doc) => (currentUser.email && doc.email && doc.email.toLowerCase() === currentUser.email.toLowerCase()) ||
-                     (currentUser.id && doc.id === currentUser.id) ||
-                     (currentUser.name && doc.name && (doc.name.includes(currentUser.name) || currentUser.name.includes(doc.name)))
-          );
-          if (currentDocIdx !== -1) {
-            fetchedDocs[currentDocIdx] = {
-              ...fetchedDocs[currentDocIdx],
-              avatar: currentUser.avatar || fetchedDocs[currentDocIdx].avatar,
-              specialization: currentUser.specialization || fetchedDocs[currentDocIdx].specialization
-            };
-          }
-        }
       } catch (e) {
         console.warn('Could not load local doctors:', e);
       }
 
-      setDoctorsList([...fetchedDocs]);
+      setDoctorsList(fetchedDocs);
     } else {
       // Doctor View: Load real patient inquiries and registered patients
       try {

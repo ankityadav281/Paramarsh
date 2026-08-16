@@ -63,7 +63,6 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
               ...d,
               name: docName,
               email: newEmail,
-              avatar: updated.avatar || d.avatar,
               specialization: updated.specialization || 'General Physician',
               status: isAvailable ? 'Available' : 'Unavailable'
             };
@@ -76,7 +75,6 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
             id: currentUser?.id || Date.now(),
             name: docName,
             email: newEmail,
-            avatar: updated.avatar || null,
             specialization: updated.specialization || 'General Physician',
             status: isAvailable ? 'Available' : 'Unavailable',
             fee: '₹499',
@@ -104,8 +102,7 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
             return {
               ...p,
               name: updated.name,
-              email: newEmail,
-              avatar: updated.avatar || p.avatar
+              email: newEmail
             };
           }
           return p;
@@ -116,7 +113,6 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
             id: currentUser?.id || Date.now(),
             name: updated.name,
             email: newEmail,
-            avatar: updated.avatar || null,
             age: 28,
             gender: 'Patient',
             symptom: 'Consultation request'
@@ -151,9 +147,6 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
     } catch {}
 
     if (onUpdateUser) onUpdateUser(updated);
-
-    // Trigger local storage event so all components immediately update their views
-    window.dispatchEvent(new Event('storage'));
 
     setSavedMessage(true);
     setTimeout(() => setSavedMessage(false), 2500);

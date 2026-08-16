@@ -52,7 +52,7 @@ export default function DoctorDirectoryCard({ doctor, onConnect }) {
     <div className="doctor-card">
       <div className="doctor-card-top">
         <div className="doctor-card-avatar">
-          <UserAvatar size={48} avatarUrl={doctor.avatar} />
+          <UserAvatar size={48} />
           <span className={`doc-avatar-dot ${isAvailable ? 'available' : 'busy'}`} />
         </div>
         <div className="doctor-card-details">

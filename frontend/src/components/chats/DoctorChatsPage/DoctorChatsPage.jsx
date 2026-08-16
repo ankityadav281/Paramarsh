@@ -143,8 +143,7 @@ export default function DoctorChatsPage({ currentUser, activeDoctorTarget }) {
       id: t.id,
       name: displayName || 'User',
       preview: lastMsg,
-      status: t.status || 'Available',
-      avatar: t.avatar || t.partnerAvatar || null
+      status: t.status || 'Available'
     };
   });
 
@@ -210,7 +209,6 @@ export default function DoctorChatsPage({ currentUser, activeDoctorTarget }) {
             <ChatConversationHeader
               name={partnerDisplayName}
               status={activeThread.status || 'Online'}
-              avatarUrl={activeThread.avatar || activeThread.partnerAvatar}
             />
 
             <div className="chat-body">

@@ -2,11 +2,11 @@ import React from 'react';
 import UserAvatar from '../../common/UserAvatar/UserAvatar';
 import './ChatConversationHeader.css';
 
-export default function ChatConversationHeader({ name, status, avatarUrl = null }) {
+export default function ChatConversationHeader({ name, status }) {
   return (
     <div className="chat-header">
       <div className="chat-header-avatar">
-        <UserAvatar size={36} avatarUrl={avatarUrl} />
+        <UserAvatar size={36} />
       </div>
       <div>
         <h3 className="chat-header-name">{name}</h3>

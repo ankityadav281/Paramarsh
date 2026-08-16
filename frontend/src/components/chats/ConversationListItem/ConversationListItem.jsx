@@ -9,7 +9,7 @@ export default function ConversationListItem({ conversation, isActive, onSelect 
       onClick={() => onSelect(conversation.id)}
     >
       <div className="conv-avatar-wrap">
-        <UserAvatar size={34} avatarUrl={conversation.avatar} />
+        <UserAvatar size={34} />
       </div>
       <div className="conv-info">
         <span className="conv-name">{conversation.name}</span>
