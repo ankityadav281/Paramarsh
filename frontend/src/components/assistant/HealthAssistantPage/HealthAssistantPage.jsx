@@ -92,19 +92,36 @@ export default function HealthAssistantPage({ currentUser, initialSession, onNav
     setInputValue('');
     setIsTyping(true);
 
-    setTimeout(() => {
+    setTimeout(async () => {
       let botResponseText;
+
+      try {
+        const response = await fetch('http://localhost:5000/api/assistant/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: updatedWithUser })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || 'The AI service could not respond.');
+        }
+        botResponseText = data.reply;
+      } catch (error) {
+        console.warn('AI assistant request failed:', error);
+        botResponseText = 'I could not reach the AI assistant right now. Please check that the backend is running and the AI key is configured, then try again.';
+      }
+
       const lower = query.toLowerCase();
 
-      if (lower.includes('fever') || lower.includes('headache') || lower.includes('pain')) {
+      if (!botResponseText && (lower.includes('fever') || lower.includes('headache') || lower.includes('pain'))) {
         botResponseText = "For mild fever and headache, stay well-hydrated, rest in a cool room, and monitor your temperature. If fever exceeds 102°F (38.9°C), persists beyond 3 days, or is accompanied by a stiff neck, consult a physician promptly.";
-      } else if (lower.includes('diet') || lower.includes('food') || lower.includes('nutrition') || lower.includes('acidity')) {
+      } else if (!botResponseText && (lower.includes('diet') || lower.includes('food') || lower.includes('nutrition') || lower.includes('acidity'))) {
         botResponseText = "A balanced diet rich in leafy greens, whole grains, and lean proteins helps reduce acidity and digestive inflammation. Avoid spicy or fried meals late at night, and drink 2.5–3 liters of water daily.";
-      } else if (lower.includes('doctor') || lower.includes('consult') || lower.includes('appointment')) {
+      } else if (!botResponseText && (lower.includes('doctor') || lower.includes('consult') || lower.includes('appointment'))) {
         botResponseText = "You can consult verified specialists directly from the 'Connect' tab. Would you like me to guide you to our General Physicians or Dentists?";
-      } else if (lower.includes('medicine') || lower.includes('tablet') || lower.includes('antibiotic') || lower.includes('paracetamol')) {
+      } else if (!botResponseText && (lower.includes('medicine') || lower.includes('tablet') || lower.includes('antibiotic') || lower.includes('paracetamol'))) {
         botResponseText = "Paracetamol (Acetaminophen) is commonly taken for mild to moderate pain and fever. Standard adult dosage is 500mg to 650mg every 4 to 6 hours as needed, not exceeding 3000mg–4000mg per day. Avoid taking it with other paracetamol-containing products or alcohol.";
-      } else {
+      } else if (!botResponseText) {
         botResponseText = `Thank you for sharing your concern regarding "${query.trim()}". As your Paramarsh health assistant, I recommend monitoring your symptoms closely, staying hydrated, and booking a consultation with one of our certified doctors if symptoms persist.`;
       }
 

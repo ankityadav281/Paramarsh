@@ -52,6 +52,15 @@ DB_PASSWORD=
 DB_NAME=paramarsh_db
 ```
 
+To enable the AI health assistant, also add your xAI key to `backend/.env`:
+
+```env
+XAI_API_KEY=your-rotated-xai-api-key
+XAI_MODEL=grok-4.3
+```
+
+Keep this file private. The key is read only by the backend and is never sent to the browser.
+
 The backend creates the database tables on startup. Alternatively, run `backend/schema.sql` manually.
 
 Start the frontend in a second terminal:
@@ -99,6 +108,7 @@ PARAMARSH/
 | `POST` | `/api/auth/register` | Create a patient or doctor account |
 | `POST` | `/api/auth/login` | Authenticate an existing account |
 | `GET` | `/api/auth/doctors` | List registered doctors |
+| `POST` | `/api/assistant/chat` | Send a conversation to the configured xAI assistant |
 | `GET` | `/health` | Backend health check |
 
 ## Data and demo behaviour
