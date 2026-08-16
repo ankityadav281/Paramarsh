@@ -1,76 +1,110 @@
-# 🩺 PARAMARSH — An AI-Based Medical Consultation & Health Assistance System
+# Paramarsh
 
-> *"Your Intelligent Health Consultation Assistant"*
+Paramarsh is a medical consultation prototype that helps patients discover doctors, start consultations, keep a private chat history, and use a guided health assistant.
 
-**Paramarsh (परामर्श)** is a modern telehealth and AI medical consultation platform connecting patients with certified healthcare specialists while providing an intelligent conversational AI health assistant.
+> This application provides general health information only. It is not a substitute for professional diagnosis, treatment, or emergency care.
 
----
+## Features
 
-## 🌟 Key Features
+- Patient and doctor registration/login
+- Doctor directory with search, availability, and specializations
+- Doctor–patient consultation chat with cross-tab synchronisation
+- Guided health assistant with suggested prompts
+- Per-user consultation history stored in the browser
+- Profile and doctor availability controls
+- Responsive, accessible medical-themed interface
 
-- 🤖 **Intelligent Health Assistant**: Real-time conversational AI assistant for symptom analysis, medication guidance, nutrition advice, and emergency triage.
-- 💬 **Live Doctor-Patient Consultation**: Synchronous, cross-tab real-time consultation messenger connecting verified doctors and patients.
-- 👨‍⚕️ **Verified Doctor Directory**: Search doctors by specialization (General Physician, Dentist, Cardiologist, Dermatologist, etc.) with real-time availability status.
-- ⭐ **Doctor Ratings & Reviews**: Interactive 5-star rating system with dynamic score calculation.
-- 🔒 **Private Consultation History**: Account-isolated AI consultation archive with one-click session restore.
-- 🎨 **Modern Medical Glassmorphism**: High-finish user interface with responsive typography, smooth micro-interactions, and role badges (`Doctor` / `Patient`).
+## Technology
 
----
+| Area | Tools |
+| --- | --- |
+| Frontend | React 19, Vite, Lucide React, CSS |
+| Backend | Node.js, Express |
+| Database | MySQL via `mysql2` |
+| Authentication | bcrypt password hashing and JWT |
+| Live browser updates | `BroadcastChannel` and `localStorage` events |
 
-## 🚀 Tech Stack
+## Prerequisites
 
-- **Frontend**: React (Vite), Vanilla CSS (Custom Design System & Glassmorphism), Lucide Icons
-- **Real-Time Communication**: BroadcastChannel & Event Synchronization Engine
-- **State Management**: Reactive Local Persistence with Cross-Window Sync
-- **Backend / Database**: Node.js / Express API, MySQL
+- Node.js 18 or later
+- npm
+- MySQL 8+ (optional for the demo fallback; required for persistent accounts)
 
----
+## Run locally
 
-## 🛠️ Getting Started
+Install and start the backend in one terminal:
 
-### 1. Clone & Install Dependencies
 ```bash
-# Clone repository
-git clone https://github.com/your-username/paramarsh.git
-cd paramarsh/frontend
-
-# Install frontend packages
+cd backend
 npm install
-```
-
-### 2. Run Development Server
-```bash
 npm run dev
 ```
 
-Visit **`http://localhost:5173`** in your browser.
+Create `backend/.env` when using MySQL:
 
----
-
-## 📂 Project Structure
-
+```env
+PORT=5000
+JWT_SECRET=replace-with-a-long-random-secret
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=paramarsh_db
 ```
+
+The backend creates the database tables on startup. Alternatively, run `backend/schema.sql` manually.
+
+Start the frontend in a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+## Useful commands
+
+```bash
+# Frontend quality checks
+cd frontend
+npm run lint
+npm run build
+
+# Backend production start
+cd backend
+npm start
+```
+
+## Project layout
+
+```text
 PARAMARSH/
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── assistant/      # AI Health Assistant components
-│   │   │   ├── authentication/ # Login, Signup & Auth forms
-│   │   │   ├── chats/          # Doctor-Patient live messaging suite
-│   │   │   ├── common/         # Navbar, Avatars, Modals
-│   │   │   ├── connect/        # Doctor Directory & Specialization filter
-│   │   │   ├── history/        # AI Consultation Archive
-│   │   │   └── profile/        # User Profile & Doctor Availability
-│   │   ├── App.jsx             # Main Application Layout & Router
-│   │   ├── index.css           # Global Design Tokens & Glassmorphism
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-├── .gitignore
+├── frontend/                 # React client
+│   ├── public/               # Static assets and Paramarsh favicon
+│   └── src/components/       # Feature-organised UI components
+├── backend/
+│   ├── controllers/          # Authentication and doctor-directory logic
+│   ├── models/               # MySQL data access
+│   ├── routes/               # API routes
+│   └── schema.sql            # Database schema
 └── README.md
 ```
 
----
+## API endpoints
 
-## 📄 License
-This project is licensed under the MIT License.
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/auth/register` | Create a patient or doctor account |
+| `POST` | `/api/auth/login` | Authenticate an existing account |
+| `GET` | `/api/auth/doctors` | List registered doctors |
+| `GET` | `/health` | Backend health check |
+
+## Data and demo behaviour
+
+The consultation UI uses browser storage for local chat, history, and cross-tab updates. For durable accounts and doctor records, run MySQL with the backend configuration above. Browser-only accounts created while the API is unavailable remain supported by the client compatibility fallback.
+
+## License
+
+MIT

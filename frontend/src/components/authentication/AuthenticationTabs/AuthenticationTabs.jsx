@@ -8,6 +8,7 @@ export default function AuthenticationTabs({ mode, onTabChange }) {
         type="button"
         role="tab"
         aria-selected={mode === 'login'}
+        aria-controls="auth-form"
         className={`auth-tab-btn ${mode === 'login' ? 'active' : ''}`}
         onClick={() => onTabChange('login')}
       >
@@ -17,6 +18,7 @@ export default function AuthenticationTabs({ mode, onTabChange }) {
         type="button"
         role="tab"
         aria-selected={mode === 'signup'}
+        aria-controls="auth-form"
         className={`auth-tab-btn ${mode === 'signup' ? 'active' : ''}`}
         onClick={() => onTabChange('signup')}
       >

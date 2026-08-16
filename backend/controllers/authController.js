@@ -135,6 +135,11 @@ exports.login = async (req, res) => {
       user = fallbackMemoryUsers.find((u) => u.email === normalizedEmail);
     }
 
+    // MySQL may recover after a user registered while it was offline.
+    if (!user) {
+      user = fallbackMemoryUsers.find((u) => u.email === normalizedEmail);
+    }
+
     if (!user) {
       return res.status(401).json({
         success: false,

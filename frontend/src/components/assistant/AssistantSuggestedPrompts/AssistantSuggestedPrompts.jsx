@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pill, Activity, Apple, Stethoscope } from 'lucide-react';
+import { Pill, Activity, Apple, Sparkles, Stethoscope } from 'lucide-react';
 import './AssistantSuggestedPrompts.css';
 
 const DEFAULT_PROMPTS = [

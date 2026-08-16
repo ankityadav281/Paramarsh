@@ -93,7 +93,7 @@ export default function HealthAssistantPage({ currentUser, initialSession, onNav
     setIsTyping(true);
 
     setTimeout(() => {
-      let botResponseText = "";
+      let botResponseText;
       const lower = query.toLowerCase();
 
       if (lower.includes('fever') || lower.includes('headache') || lower.includes('pain')) {

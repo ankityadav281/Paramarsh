@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { MessageSquare, Star } from 'lucide-react';
 import UserAvatar from '../../common/UserAvatar/UserAvatar';
 import './DoctorDirectoryCard.css';

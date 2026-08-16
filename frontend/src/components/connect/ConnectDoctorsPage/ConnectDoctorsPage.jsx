@@ -71,7 +71,7 @@ export default function ConnectDoctorsPage({ currentUser, onStartChat }) {
         });
 
         setPatientRequests(requests);
-      } catch (e) {
+      } catch {
         setPatientRequests([]);
       }
     }
