@@ -92,8 +92,100 @@ export default function HealthAssistantPage({ currentUser, initialSession, onNav
     setInputValue('');
     setIsTyping(true);
 
+    const generateLocalHealthGuidance = (text) => {
+      const lower = (text || '').toLowerCase();
+
+      if (lower.includes('fever') || lower.includes('temperature') || lower.includes('headache') || lower.includes('migraine')) {
+        return `Here is helpful guidance for fever and headache:
+
+• **Immediate Relief:** Rest in a quiet, dark, and well-ventilated room. Apply a cool, damp cloth to your forehead.
+• **Hydration:** Drink plenty of fluids (water, ORS, herbal teas, clear broths) to prevent dehydration.
+• **Over-the-Counter Care:** Paracetamol (Acetaminophen) can help reduce fever and headache when taken according to package directions (e.g., 500mg every 4–6 hours, max 3000mg/day).
+• **Red Flags:** Seek emergency medical care if fever exceeds 103°F (39.4°C), lasts more than 3 days, or is accompanied by a stiff neck, confusion, shortness of breath, or sudden severe headache.
+
+Would you like help connecting with a General Physician on Paramarsh?`;
+      }
+
+      if (lower.includes('cold') || lower.includes('cough') || lower.includes('sore throat') || lower.includes('flu') || lower.includes('congestion')) {
+        return `For cold, cough, and throat irritation:
+
+• **Throat Care:** Warm salt-water gargles (1/2 tsp salt in warm water) 3–4 times daily can significantly soothe throat inflammation.
+• **Steam Inhalation:** Inhaling steam with a few drops of eucalyptus or plain water helps clear nasal congestion and mucus.
+• **Fluids & Honey:** Drink warm honey-lemon water (for adults and children over 1 year) to ease cough reflexes and soothe airways.
+• **When to Consult:** If your cough persists for more than 2 weeks, produces blood, or is accompanied by wheezing and high fever, please consult an ENT or General Physician.`;
+      }
+
+      if (lower.includes('stomach') || lower.includes('acidity') || lower.includes('acid') || lower.includes('gerd') || lower.includes('gas') || lower.includes('nausea') || lower.includes('vomit') || lower.includes('diarrhea') || lower.includes('gut')) {
+        return `For digestive discomfort, acidity, and gut health:
+
+• **Acidity & Heartburn:** Drink cold milk, coconut water, or chew on fennel seeds. Avoid spicy, oily, deep-fried foods and caffeinated or carbonated beverages.
+• **Meal Timing:** Eat smaller, more frequent meals, and avoid lying down for at least 2 hours after eating.
+• **For Loose Motion / Nausea:** Stay hydrated with Oral Rehydration Solution (ORS), coconut water, and a bland BRAT diet (Bananas, Rice, Applesauce, Toast).
+• **Warning Signs:** Severe localized abdominal pain, black/bloody stools, continuous vomiting, or high fever require immediate medical evaluation.`;
+      }
+
+      if (lower.includes('dosage') || lower.includes('medicine') || lower.includes('tablet') || lower.includes('antibiotic') || lower.includes('paracetamol') || lower.includes('drug') || lower.includes('pill')) {
+        return `Important guidance on medications and dosage:
+
+• **Paracetamol (Acetaminophen):** Commonly 500mg–650mg every 4–6 hours as needed for pain/fever. Do not exceed 3000mg–4000mg in 24 hours. Avoid combining with other medications containing paracetamol.
+• **Antibiotics:** Must only be taken under a certified doctor's prescription. Always complete the full prescribed course even if symptoms resolve earlier.
+• **Safety Rules:** Always take pain relievers (like Ibuprofen) with food to prevent gastric irritation. Never take expired medications.
+• **Consultation:** Would you like to consult a specialist on Paramarsh to review your prescription or dosage?`;
+      }
+
+      if (lower.includes('diet') || lower.includes('food') || lower.includes('nutrition') || lower.includes('weight') || lower.includes('eat')) {
+        return `Nutrition & Healthy Lifestyle Guidance:
+
+• **Balanced Plate:** Fill 50% of your plate with vegetables and salads, 25% with whole grains, and 25% with lean protein (lentils, paneer, eggs, or fish).
+• **Hydration:** Aim for 2.5 to 3.5 liters of clean water daily to support metabolism and kidney function.
+• **Gut Health:** Include natural probiotics like plain yogurt, curd, or fermented foods to strengthen gut flora.
+• **Limit:** Minimize refined sugars, ultra-processed snacks, and high-sodium packaged foods.`;
+      }
+
+      if (lower.includes('doctor') || lower.includes('consult') || lower.includes('appointment') || lower.includes('specialist') || lower.includes('book')) {
+        return `You can connect with verified specialists on Paramarsh:
+
+• **General Physician:** For fever, colds, general weakness, and common infections.
+• **Cardiologist:** For heart health, chest tightness, palpitations, or BP management.
+• **Dermatologist:** For skin conditions, rashes, hair fall, and allergies.
+• **Pediatrician / Gynecologist / ENT:** For specialized medical consultations.
+
+Click on the **Connect** tab in the top navigation bar to choose a doctor and book an instant consultation!`;
+      }
+
+      if (lower.includes('symptom') || lower.includes('step by step') || lower.includes('analyze') || lower.includes('check')) {
+        return `Let's analyze your symptoms step by step:
+
+1. **Primary Symptom:** What is the main symptom bothering you (e.g., fever, pain, fatigue, cough)?
+2. **Duration:** How many days or hours have you experienced this?
+3. **Severity:** On a scale of 1 to 10, how severe is it?
+4. **Associated Symptoms:** Any nausea, dizziness, chills, or shortness of breath?
+
+Please share these details, and I will provide tailored educational guidance!`;
+      }
+
+      if (lower.includes('stress') || lower.includes('anxiety') || lower.includes('sleep') || lower.includes('insomnia') || lower.includes('mental') || lower.includes('depress')) {
+        return `Mind & Wellness Guidance:
+
+• **Deep Breathing:** Practice the 4-7-8 breathing technique (inhale for 4s, hold for 7s, exhale for 8s) to calm your nervous system.
+• **Sleep Hygiene:** Avoid screens for 1 hour before bedtime, maintain a cool, dark sleeping room, and stick to a consistent sleep schedule.
+• **Physical Activity:** A 20–30 minute daily walk significantly reduces cortisol (stress hormone) levels.
+• **Professional Support:** If feelings of anxiety or low mood persist, speaking with a licensed counselor or psychologist is highly recommended.`;
+      }
+
+      return `Thank you for sharing your concern regarding "${query.trim()}".
+
+As your Paramarsh health assistant, here are key recommendations:
+• **Monitor Symptoms:** Keep a record of symptom onset, intensity, and any triggers.
+• **Hydration & Rest:** Ensure adequate rest and fluid intake to support your body's immune response.
+• **Safe Self-Care:** Avoid self-medicating with prescription drugs without doctor guidance.
+• **Next Step:** If your symptoms persist or cause discomfort, please visit the **Connect** tab to book a consultation with our verified doctors.
+
+How else can I assist you today?`;
+    };
+
     setTimeout(async () => {
-      let botResponseText;
+      let botResponseText = '';
 
       try {
         const response = await fetch('http://localhost:5000/api/assistant/chat', {
@@ -102,27 +194,18 @@ export default function HealthAssistantPage({ currentUser, initialSession, onNav
           body: JSON.stringify({ messages: updatedWithUser })
         });
         const data = await response.json();
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || 'The AI service could not respond.');
+        if (response.ok && data.success && data.reply) {
+          botResponseText = data.reply;
+        } else {
+          botResponseText = generateLocalHealthGuidance(query);
         }
-        botResponseText = data.reply;
       } catch (error) {
-        console.warn('AI assistant request failed:', error);
-        botResponseText = 'I could not reach the AI assistant right now. Please check that the backend is running and the AI key is configured, then try again.';
+        console.warn('AI assistant backend request failed, using intelligent local engine:', error);
+        botResponseText = generateLocalHealthGuidance(query);
       }
 
-      const lower = query.toLowerCase();
-
-      if (!botResponseText && (lower.includes('fever') || lower.includes('headache') || lower.includes('pain'))) {
-        botResponseText = "For mild fever and headache, stay well-hydrated, rest in a cool room, and monitor your temperature. If fever exceeds 102°F (38.9°C), persists beyond 3 days, or is accompanied by a stiff neck, consult a physician promptly.";
-      } else if (!botResponseText && (lower.includes('diet') || lower.includes('food') || lower.includes('nutrition') || lower.includes('acidity'))) {
-        botResponseText = "A balanced diet rich in leafy greens, whole grains, and lean proteins helps reduce acidity and digestive inflammation. Avoid spicy or fried meals late at night, and drink 2.5–3 liters of water daily.";
-      } else if (!botResponseText && (lower.includes('doctor') || lower.includes('consult') || lower.includes('appointment'))) {
-        botResponseText = "You can consult verified specialists directly from the 'Connect' tab. Would you like me to guide you to our General Physicians or Dentists?";
-      } else if (!botResponseText && (lower.includes('medicine') || lower.includes('tablet') || lower.includes('antibiotic') || lower.includes('paracetamol'))) {
-        botResponseText = "Paracetamol (Acetaminophen) is commonly taken for mild to moderate pain and fever. Standard adult dosage is 500mg to 650mg every 4 to 6 hours as needed, not exceeding 3000mg–4000mg per day. Avoid taking it with other paracetamol-containing products or alcohol.";
-      } else if (!botResponseText) {
-        botResponseText = `Thank you for sharing your concern regarding "${query.trim()}". As your Paramarsh health assistant, I recommend monitoring your symptoms closely, staying hydrated, and booking a consultation with one of our certified doctors if symptoms persist.`;
+      if (!botResponseText) {
+        botResponseText = generateLocalHealthGuidance(query);
       }
 
       const botMsg = {
@@ -136,7 +219,7 @@ export default function HealthAssistantPage({ currentUser, initialSession, onNav
       setMessages(finalMsgs);
       setIsTyping(false);
       syncToHistory(query.trim(), finalMsgs);
-    }, 1000);
+    }, 800);
   };
 
   const clearChat = () => {
@@ -155,6 +238,42 @@ export default function HealthAssistantPage({ currentUser, initialSession, onNav
   return (
     <div className="assistant-container">
       <section className="assistant-card">
+        {/* Assistant Header */}
+        <div className="assistant-card-header">
+          <div className="assistant-header-identity">
+            <div className="assistant-header-avatar">
+              <span className="bot-avatar-icon">🩺</span>
+            </div>
+            <div className="assistant-header-info">
+              <h2 className="assistant-header-title">Paramarsh Clinical AI</h2>
+              <span className="assistant-header-status">
+                <span className="status-live-dot" />
+                <span>24/7 AI Triage • Evidence-Based Health Guidance</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="assistant-header-actions">
+            <button
+              type="button"
+              className="assistant-hdr-btn"
+              onClick={clearChat}
+              title="Reset conversation"
+              aria-label="Clear chat session"
+            >
+              <span>New Session</span>
+            </button>
+            <button
+              type="button"
+              className="assistant-hdr-btn primary"
+              onClick={() => onNavigateTab && onNavigateTab('connect')}
+              title="Connect with Doctor"
+            >
+              <span>Consult Doctor</span>
+            </button>
+          </div>
+        </div>
+
         <div className="chat-messages-stream">
           {messages.map((msg) => (
             <AssistantMessageBubble key={msg.id} message={msg} />

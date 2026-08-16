@@ -7,6 +7,7 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
   const isDoctor = currentUser?.role?.toLowerCase() === 'doctor';
   const [name, setName] = useState(currentUser?.name || '');
   const [email, setEmail] = useState(currentUser?.email || '');
+  const [avatar, setAvatar] = useState(currentUser?.avatar || null);
   const [specialization, setSpecialization] = useState(currentUser?.specialization || '');
   const [isAvailable, setIsAvailable] = useState(
     currentUser?.isAvailable !== undefined ? currentUser.isAvailable : true
@@ -17,6 +18,7 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
     if (currentUser) {
       setName(currentUser.name || '');
       setEmail(currentUser.email || '');
+      setAvatar(currentUser.avatar || null);
       setSpecialization(currentUser.specialization || '');
       if (currentUser.isAvailable !== undefined) {
         setIsAvailable(currentUser.isAvailable);
@@ -33,6 +35,7 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
       ...currentUser,
       name: name.trim(),
       email: newEmail,
+      avatar: avatar,
       role: currentUser?.role || (isDoctor ? 'doctor' : 'patient'), // Role is permanent
       specialization: isDoctor ? specialization : null,
       isAvailable: isDoctor ? isAvailable : false,
@@ -60,6 +63,7 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
               ...d,
               name: docName,
               email: newEmail,
+              avatar: updated.avatar || d.avatar,
               specialization: updated.specialization || 'General Physician',
               status: isAvailable ? 'Available' : 'Unavailable'
             };
@@ -72,6 +76,7 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
             id: currentUser?.id || Date.now(),
             name: docName,
             email: newEmail,
+            avatar: updated.avatar || null,
             specialization: updated.specialization || 'General Physician',
             status: isAvailable ? 'Available' : 'Unavailable',
             fee: '₹499',
@@ -99,7 +104,8 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
             return {
               ...p,
               name: updated.name,
-              email: newEmail
+              email: newEmail,
+              avatar: updated.avatar || p.avatar
             };
           }
           return p;
@@ -110,6 +116,7 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
             id: currentUser?.id || Date.now(),
             name: updated.name,
             email: newEmail,
+            avatar: updated.avatar || null,
             age: 28,
             gender: 'Patient',
             symptom: 'Consultation request'
@@ -145,6 +152,9 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
 
     if (onUpdateUser) onUpdateUser(updated);
 
+    // Trigger local storage event so all components immediately update their views
+    window.dispatchEvent(new Event('storage'));
+
     setSavedMessage(true);
     setTimeout(() => setSavedMessage(false), 2500);
   };
@@ -152,7 +162,10 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
   return (
     <div className="profile-page-wrapper">
       <div className="profile-card">
-        <ProfileAvatarSection onAvatarChange={() => {}} />
+        <ProfileAvatarSection 
+          currentAvatar={avatar} 
+          onAvatarChange={(newAvatar) => setAvatar(newAvatar)} 
+        />
 
         <form className="profile-form" onSubmit={handleSave}>
           <div className="profile-field-group">

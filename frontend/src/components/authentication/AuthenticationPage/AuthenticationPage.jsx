@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { User, Mail, Lock, Eye, EyeOff, Stethoscope, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 import AuthenticationTabs from '../AuthenticationTabs/AuthenticationTabs';
 import PasswordStrengthIndicator from '../PasswordStrengthIndicator/PasswordStrengthIndicator';
@@ -7,7 +8,27 @@ import ForgotPasswordModal from '../ForgotPasswordModal/ForgotPasswordModal';
 import './AuthenticationPage.css';
 
 export default function AuthenticationPage({ initialMode = 'login', onAuthSuccess }) {
-  const [mode, setMode] = useState(initialMode);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const getModeFromLocation = () => {
+    if (location.pathname === '/signup' || location.pathname === '/register') return 'signup';
+    if (location.pathname === '/login') return 'login';
+    return initialMode;
+  };
+
+  const [mode, setMode] = useState(getModeFromLocation);
+
+  useEffect(() => {
+    const currentMode = getModeFromLocation();
+    setMode(currentMode);
+  }, [location.pathname]);
+
+  const handleModeSwitch = (newMode) => {
+    setMode(newMode);
+    navigate(newMode === 'signup' ? '/signup' : '/login');
+  };
+
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState(null);
@@ -303,7 +324,7 @@ export default function AuthenticationPage({ initialMode = 'login', onAuthSucces
           </p>
         </div>
 
-        <AuthenticationTabs mode={mode} onTabChange={setMode} />
+        <AuthenticationTabs mode={mode} onTabChange={handleModeSwitch} />
 
         {toast && (
           <div id={authStatusId} className={`auth-toast toast-${toast.type}`} role="alert" aria-live="assertive">

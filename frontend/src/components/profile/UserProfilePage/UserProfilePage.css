@@ -3,20 +3,22 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 2rem 1rem 3.5rem;
+  padding: 2.5rem 1rem 4rem;
   flex: 1;
   animation: fadeIn 0.3s ease-out;
 }
 
 .profile-card {
   width: 100%;
-  max-width: 500px;
+  max-width: 520px;
   background: var(--glass-bg);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   border-radius: var(--radius-xl);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  box-shadow: 
+    0 25px 50px -12px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(226, 232, 240, 0.85);
   padding: 2.5rem 2.25rem;
   display: flex;
   flex-direction: column;
@@ -48,28 +50,28 @@
 
 .profile-input {
   width: 100%;
-  padding: 0.8rem 1.2rem;
+  padding: 0.82rem 1.15rem;
   font-size: 0.94rem;
   color: var(--text-main);
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: var(--radius-md);
   outline: none;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .profile-input:focus {
   background: #ffffff;
   border-color: var(--primary-500);
-  box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.14);
+  box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.16);
 }
 
 .profile-save-btn {
   width: 100%;
   background: var(--gradient-primary);
   color: #ffffff;
-  padding: 0.85rem;
-  font-size: 0.95rem;
+  padding: 0.88rem;
+  font-size: 0.96rem;
   font-weight: 700;
   border-radius: var(--radius-md);
   border: none;
@@ -78,12 +80,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   transition: all 0.2s ease;
   margin-top: 0.5rem;
 }
 
 .profile-save-btn:hover {
-  transform: translateY(-1px) scale(1.01);
-  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(59, 130, 246, 0.45);
+  filter: brightness(1.05);
 }
+

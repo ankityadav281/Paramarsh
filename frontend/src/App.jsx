@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import NavigationBar from './components/common/NavigationBar/NavigationBar';
+import HomePage from './components/home/HomePage/HomePage';
+import AboutPage from './components/about/AboutPage/AboutPage';
 import HealthAssistantPage from './components/assistant/HealthAssistantPage/HealthAssistantPage';
 import DoctorChatsPage from './components/chats/DoctorChatsPage/DoctorChatsPage';
 import ConnectDoctorsPage from './components/connect/ConnectDoctorsPage/ConnectDoctorsPage';
@@ -7,7 +10,30 @@ import ConsultationHistoryPage from './components/history/ConsultationHistoryPag
 import UserProfilePage from './components/profile/UserProfilePage/UserProfilePage';
 import AuthenticationPage from './components/authentication/AuthenticationPage/AuthenticationPage';
 
+// Protected Route Wrapper
+function ProtectedLayout({ currentUser, onLogout, children }) {
+  const location = useLocation();
+
+  if (!currentUser) {
+    return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+      <NavigationBar 
+        currentUser={currentUser}
+        onLogout={onLogout}
+      />
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        {children}
+      </main>
+    </div>
+  );
+}
+
 function App() {
+  const navigate = useNavigate();
+
   const [currentUser, setCurrentUser] = useState(() => {
     try {
       const saved = localStorage.getItem('paramarsh_user');
@@ -17,13 +43,6 @@ function App() {
     }
   });
 
-  // If user is logged in, show dashboard ('app'), otherwise show auth ('auth')
-  const [viewMode, setViewMode] = useState(() => {
-    const saved = localStorage.getItem('paramarsh_user');
-    return saved ? 'app' : 'auth';
-  });
-
-  const [activeTab, setActiveTab] = useState('assistant');
   const [selectedChatTarget, setSelectedChatTarget] = useState(null);
   const [selectedHistorySession, setSelectedHistorySession] = useState(null);
 
@@ -42,11 +61,10 @@ function App() {
     }
   }, []);
 
-  // Callback when account is created or user logs in -> Redirect directly to Dashboard
+  // Callback when account is created or user logs in -> Redirect directly to Assistant
   const handleAuthSuccess = (userObj) => {
     setCurrentUser(userObj);
-    setViewMode('app');
-    setActiveTab('assistant');
+    navigate('/assistant', { replace: true });
   };
 
   const handleLogout = () => {
@@ -54,7 +72,7 @@ function App() {
     setCurrentUser(null);
     setSelectedChatTarget(null);
     setSelectedHistorySession(null);
-    setViewMode('auth');
+    navigate('/login', { replace: true });
   };
 
   const handleUpdateUser = (updated) => {
@@ -63,64 +81,122 @@ function App() {
 
   const handleStartChatWith = (target) => {
     setSelectedChatTarget(target);
-    setActiveTab('chats');
+    navigate('/chats');
   };
 
   const handleSelectHistorySession = (session) => {
     setSelectedHistorySession(session);
-    setActiveTab('assistant');
+    navigate('/assistant');
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
-      {viewMode === 'auth' ? (
-        <AuthenticationPage initialMode="login" onAuthSuccess={handleAuthSuccess} />
-      ) : (
-        <>
-          <NavigationBar 
-            activeTab={activeTab} 
-            onTabChange={setActiveTab} 
-            currentUser={currentUser}
-            onLogout={handleLogout}
-          />
+    <Routes>
+      {/* Public Landing & Informational Pages */}
+      <Route 
+        path="/" 
+        element={<HomePage currentUser={currentUser} />} 
+      />
+      <Route 
+        path="/about" 
+        element={<AboutPage currentUser={currentUser} />} 
+      />
 
-          <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-            {activeTab === 'assistant' && (
-              <HealthAssistantPage
-                currentUser={currentUser}
-                initialSession={selectedHistorySession}
-                onNavigateTab={setActiveTab}
-              />
-            )}
-            {activeTab === 'chats' && (
-              <DoctorChatsPage
-                currentUser={currentUser}
-                activeDoctorTarget={selectedChatTarget}
-              />
-            )}
-            {activeTab === 'connect' && (
-              <ConnectDoctorsPage
-                currentUser={currentUser}
-                onStartChat={handleStartChatWith}
-              />
-            )}
-            {activeTab === 'history' && (
-              <ConsultationHistoryPage
-                currentUser={currentUser}
-                onSelectConversation={handleSelectHistorySession}
-              />
-            )}
-            {activeTab === 'profile' && (
-              <UserProfilePage
-                currentUser={currentUser}
-                onUpdateUser={handleUpdateUser}
-              />
-            )}
-          </main>
-        </>
-      )}
-    </div>
+      {/* Auth Routes */}
+      <Route 
+        path="/login" 
+        element={
+          currentUser ? (
+            <Navigate to="/assistant" replace />
+          ) : (
+            <AuthenticationPage initialMode="login" onAuthSuccess={handleAuthSuccess} />
+          )
+        } 
+      />
+      <Route 
+        path="/signup" 
+        element={
+          currentUser ? (
+            <Navigate to="/assistant" replace />
+          ) : (
+            <AuthenticationPage initialMode="signup" onAuthSuccess={handleAuthSuccess} />
+          )
+        } 
+      />
+      <Route 
+        path="/register" 
+        element={<Navigate to="/signup" replace />} 
+      />
+
+      {/* Protected Main Application Routes with Proper URL Paths */}
+      <Route 
+        path="/assistant" 
+        element={
+          <ProtectedLayout currentUser={currentUser} onLogout={handleLogout}>
+            <HealthAssistantPage
+              currentUser={currentUser}
+              initialSession={selectedHistorySession}
+              onNavigateTab={(tab) => navigate(`/${tab}`)}
+            />
+          </ProtectedLayout>
+        } 
+      />
+
+      <Route 
+        path="/chats" 
+        element={
+          <ProtectedLayout currentUser={currentUser} onLogout={handleLogout}>
+            <DoctorChatsPage
+              currentUser={currentUser}
+              activeDoctorTarget={selectedChatTarget}
+            />
+          </ProtectedLayout>
+        } 
+      />
+
+      <Route 
+        path="/connect" 
+        element={
+          <ProtectedLayout currentUser={currentUser} onLogout={handleLogout}>
+            <ConnectDoctorsPage
+              currentUser={currentUser}
+              onStartChat={handleStartChatWith}
+            />
+          </ProtectedLayout>
+        } 
+      />
+
+      <Route 
+        path="/history" 
+        element={
+          <ProtectedLayout currentUser={currentUser} onLogout={handleLogout}>
+            <ConsultationHistoryPage
+              currentUser={currentUser}
+              onSelectConversation={handleSelectHistorySession}
+            />
+          </ProtectedLayout>
+        } 
+      />
+
+      <Route 
+        path="/profile" 
+        element={
+          <ProtectedLayout currentUser={currentUser} onLogout={handleLogout}>
+            <UserProfilePage
+              currentUser={currentUser}
+              onUpdateUser={handleUpdateUser}
+            />
+          </ProtectedLayout>
+        } 
+      />
+
+      {/* Fallback 404 Route */}
+      <Route 
+        path="*" 
+        element={<Navigate to="/" replace />} 
+      />
+    </Routes>
   );
 }
 
 export default App;
+

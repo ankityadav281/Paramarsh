@@ -1,7 +1,20 @@
 import React from 'react';
 import './UserAvatar.css';
 
-export default function UserAvatar({ size = 38, className = '' }) {
+export default function UserAvatar({ size = 38, className = '', avatarUrl = null }) {
+  if (avatarUrl) {
+    return (
+      <img
+        src={avatarUrl}
+        alt="User Avatar"
+        width={size}
+        height={size}
+        className={`user-avatar-img ${className}`}
+        style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover' }}
+      />
+    );
+  }
+
   return (
     <svg
       width={size}

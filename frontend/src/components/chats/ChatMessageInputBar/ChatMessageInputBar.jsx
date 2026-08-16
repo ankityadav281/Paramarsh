@@ -1,4 +1,5 @@
 import React from 'react';
+import { Send } from 'lucide-react';
 import './ChatMessageInputBar.css';
 
 export default function ChatMessageInputBar({ inputText, onInputChange, onSend }) {
@@ -14,7 +15,7 @@ export default function ChatMessageInputBar({ inputText, onInputChange, onSend }
       <input
         type="text"
         className="chat-input"
-        placeholder="Type a message..."
+        placeholder="Type a clinical question or message..."
         value={inputText}
         onChange={(e) => onInputChange(e.target.value)}
       />
@@ -22,8 +23,10 @@ export default function ChatMessageInputBar({ inputText, onInputChange, onSend }
         type="submit"
         className="chat-send-btn"
         disabled={!inputText.trim()}
+        aria-label="Send Message"
       >
-        Send
+        <span>Send</span>
+        <Send size={15} />
       </button>
     </form>
   );

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   Stethoscope, 
   Sparkles, 
@@ -14,16 +15,22 @@ import './NavigationBar.css';
 export default function NavigationBar({ activeTab, onTabChange, currentUser, onLogout }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const isDoctor = currentUser?.role?.toLowerCase() === 'doctor';
 
   const navigationTabs = [
-    { id: 'assistant', label: 'Assistant', icon: Sparkles },
-    { id: 'chats', label: 'Chats', icon: MessageSquare },
-    { id: 'connect', label: 'Connect', icon: Users },
-    { id: 'history', label: 'History', icon: History },
-    { id: 'profile', label: 'Profile', icon: User }
+    { id: 'assistant', path: '/assistant', label: 'Assistant', icon: Sparkles },
+    { id: 'chats', path: '/chats', label: 'Chats', icon: MessageSquare },
+    { id: 'connect', path: '/connect', label: 'Connect', icon: Users },
+    { id: 'history', path: '/history', label: 'History', icon: History },
+    { id: 'profile', path: '/profile', label: 'Profile', icon: User }
   ];
+
+  // Determine current active tab from URL path or activeTab prop
+  const currentPath = location.pathname;
+  const computedActiveTab = navigationTabs.find(t => t.path === currentPath)?.id || activeTab || 'assistant';
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -41,11 +48,18 @@ export default function NavigationBar({ activeTab, onTabChange, currentUser, onL
     };
   }, [dropdownOpen]);
 
+  const handleTabClick = (tab) => {
+    navigate(tab.path);
+    if (onTabChange) {
+      onTabChange(tab.id);
+    }
+  };
+
   return (
     <header className="app-navbar-container">
       <nav className="app-navbar">
         {/* Brand */}
-        <div className="nav-brand" onClick={() => onTabChange('assistant')}>
+        <div className="nav-brand" onClick={() => navigate('/assistant')}>
           <div className="nav-brand-logo">
             <Stethoscope size={20} strokeWidth={2.6} />
           </div>
@@ -55,7 +69,7 @@ export default function NavigationBar({ activeTab, onTabChange, currentUser, onL
         {/* Segmented Pill Tabs */}
         <div className="nav-tabs" role="tablist">
           {navigationTabs.map((tab) => {
-            const isActive = activeTab === tab.id;
+            const isActive = computedActiveTab === tab.id;
             const IconComponent = tab.icon;
             return (
               <button
@@ -63,7 +77,7 @@ export default function NavigationBar({ activeTab, onTabChange, currentUser, onL
                 role="tab"
                 aria-selected={isActive}
                 className={`nav-tab-btn ${isActive ? 'active' : ''}`}
-                onClick={() => onTabChange(tab.id)}
+                onClick={() => handleTabClick(tab)}
               >
                 <IconComponent size={15} strokeWidth={isActive ? 2.4 : 2} />
                 <span>{tab.label}</span>
@@ -79,7 +93,7 @@ export default function NavigationBar({ activeTab, onTabChange, currentUser, onL
             onClick={() => setDropdownOpen(!dropdownOpen)}
             aria-label="User Menu"
           >
-            <UserAvatar size={36} />
+            <UserAvatar size={36} avatarUrl={currentUser?.avatar} />
           </button>
 
           {dropdownOpen && (
@@ -110,3 +124,4 @@ export default function NavigationBar({ activeTab, onTabChange, currentUser, onL
     </header>
   );
 }
+
