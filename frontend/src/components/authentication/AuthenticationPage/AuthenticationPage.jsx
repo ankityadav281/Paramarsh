@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { User, Mail, Lock, Eye, EyeOff, Stethoscope, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
+import PublicNavbar from '../../common/PublicNavbar/PublicNavbar';
 import AuthenticationTabs from '../AuthenticationTabs/AuthenticationTabs';
 import PasswordStrengthIndicator from '../PasswordStrengthIndicator/PasswordStrengthIndicator';
 import DoctorRegistrationFields from '../DoctorRegistrationFields/DoctorRegistrationFields';
@@ -302,156 +303,168 @@ export default function AuthenticationPage({ initialMode = 'login', onAuthSucces
   };
 
   return (
-    <div className="auth-wrapper">
-      <div className="bg-ambient-orb orb-1" />
-      <div className="bg-ambient-orb orb-2" />
+    <div className="auth-page-root">
+      <PublicNavbar currentUser={null} />
 
-      <div className="auth-card">
-        <div className="auth-brand">
-          <div className="brand-icon-wrap">
-            <Stethoscope size={22} strokeWidth={2.4} />
+      <div className="auth-wrapper">
+        <div className="bg-ambient-orb orb-1" />
+        <div className="bg-ambient-orb orb-2" />
+
+        <div className="auth-card">
+          <div className="auth-brand">
+            <div className="brand-icon-wrap">
+              <Stethoscope size={22} strokeWidth={2.4} />
+            </div>
+            <span className="brand-title">PARAMARSH</span>
           </div>
-          <span className="brand-title">PARAMARSH</span>
-        </div>
 
-        <div className="auth-header">
-          <span className="auth-eyebrow">Secure health portal</span>
-          <h1 className="auth-title">
-            {isLogin ? 'Welcome Back 👋' : 'Create Account ✨'}
-          </h1>
-          <p className="auth-subtitle">
-            {isLogin ? 'Login to continue' : 'Signup to start your health journey'}
-          </p>
-        </div>
-
-        <AuthenticationTabs mode={mode} onTabChange={handleModeSwitch} />
-
-        {toast && (
-          <div id={authStatusId} className={`auth-toast toast-${toast.type}`} role="alert" aria-live="assertive">
-            {toast.type === 'error' ? <AlertCircle size={18} /> : <CheckCircle2 size={18} />}
-            <span>{toast.message}</span>
+          <div className="auth-header">
+            <span className="auth-eyebrow">Secure health portal</span>
+            <h1 className="auth-title">
+              {isLogin ? 'Welcome Back 👋' : 'Create an Account ✨'}
+            </h1>
+            <p className="auth-subtitle">
+              {isLogin ? 'Login to continue' : 'Sign up to get started'}
+            </p>
           </div>
-        )}
 
-        <form id="auth-form" className="auth-form" onSubmit={handleSubmit}>
-          {!isLogin && (
-            <div className="field-group">
-              <div className="input-container">
-                <User size={18} className="input-icon" />
+          <AuthenticationTabs mode={mode} onModeChange={handleModeSwitch} />
+
+          {toast && (
+            <div
+              id={authStatusId}
+              role={toast.type === 'error' ? 'alert' : 'status'}
+              aria-live="polite"
+              className={`auth-toast ${toast.type}`}
+            >
+              {toast.type === 'error' ? <AlertCircle size={18} /> : <CheckCircle2 size={18} />}
+              <span>{toast.text}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="auth-form" noValidate>
+            {!isLogin && (
+              <div className="input-group">
+                <label className="input-label">Full Name</label>
+                <div className="input-field-wrap">
+                  <User size={18} className="field-icon" />
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="auth-input"
+                    autoComplete="name"
+                    required
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="input-group">
+              <label className="input-label">Email</label>
+              <div className="input-field-wrap">
+                <Mail size={18} className="field-icon" />
                 <input
-                  type="text"
-                  name="name"
-                  placeholder="Full Name"
-                  value={formData.name}
+                  type="email"
+                  name="email"
+                  placeholder="name@example.com"
+                  value={formData.email}
                   onChange={handleChange}
                   className="auth-input"
-                  autoComplete="name"
+                  autoComplete="email"
+                  aria-describedby={toast?.type === 'error' ? authStatusId : undefined}
                   required
                 />
               </div>
             </div>
-          )}
 
-          <div className="field-group">
-            <div className="input-container">
-              <Mail size={18} className="input-icon" />
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                value={formData.email}
-                onChange={handleChange}
-                className="auth-input"
-                autoComplete="email"
-                aria-describedby={toast?.type === 'error' ? authStatusId : undefined}
-                required
-              />
-            </div>
-          </div>
-
-          <div className="field-group">
-            <div className="input-container">
-              <Lock size={18} className="input-icon" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                name="password"
-                placeholder="Password"
-                value={formData.password}
-                onChange={handleChange}
-                className="auth-input"
-                autoComplete={isLogin ? 'current-password' : 'new-password'}
-                aria-describedby={toast?.type === 'error' ? authStatusId : undefined}
-                required
-              />
-              <button
-                type="button"
-                className="password-toggle-btn"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-            {!isLogin && <PasswordStrengthIndicator password={formData.password} />}
-          </div>
-
-          {!isLogin && (
-            <DoctorRegistrationFields
-              isDoctor={formData.isDoctor}
-              specialization={formData.specialization}
-              customSpecialization={formData.customSpecialization}
-              licenseNumber={formData.licenseNumber}
-              onChange={handleChange}
-            />
-          )}
-
-          {isLogin && (
-            <div className="form-extra-options">
-              <label className="remember-label">
+            <div className="input-group">
+              <label className="input-label">Password</label>
+              <div className="input-field-wrap">
+                <Lock size={18} className="field-icon" />
                 <input
-                  type="checkbox"
-                  name="rememberMe"
-                  checked={formData.rememberMe}
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  placeholder="••••••••"
+                  value={formData.password}
                   onChange={handleChange}
+                  className="auth-input"
+                  autoComplete={isLogin ? 'current-password' : 'new-password'}
+                  aria-describedby={toast?.type === 'error' ? authStatusId : undefined}
+                  required
                 />
-                <span>Remember me</span>
-              </label>
-              <button
-                type="button"
-                className="forgot-link"
-                onClick={() => setShowForgotModal(true)}
-              >
-                Forgot password?
-              </button>
+                <button
+                  type="button"
+                  className="password-toggle-btn"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+              {!isLogin && <PasswordStrengthIndicator password={formData.password} />}
             </div>
-          )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="auth-submit-btn"
-          >
-            {loading ? (
-              <>
-                <div className="spinner" />
-                <span>Please wait...</span>
-              </>
-            ) : (
-              <>
-                <span>{isLogin ? 'Login' : 'Create Account'}</span>
-                <ArrowRight size={18} />
-              </>
+            {!isLogin && (
+              <DoctorRegistrationFields
+                isDoctor={formData.isDoctor}
+                specialization={formData.specialization}
+                customSpecialization={formData.customSpecialization}
+                licenseNumber={formData.licenseNumber}
+                onChange={handleChange}
+              />
             )}
-          </button>
-        </form>
-        <p className="auth-security-note">Your health information is protected with secure authentication.</p>
-      </div>
 
-      <ForgotPasswordModal
-        isOpen={showForgotModal}
-        onClose={() => setShowForgotModal(false)}
-        onSendResetLink={(email) => showNotification('success', `Reset link sent to ${email}`)}
-      />
+            {isLogin && (
+              <div className="form-extra-options">
+                <label className="remember-label">
+                  <input
+                    type="checkbox"
+                    name="rememberMe"
+                    checked={formData.rememberMe}
+                    onChange={handleChange}
+                  />
+                  <span>Remember me</span>
+                </label>
+                <button
+                  type="button"
+                  className="forgot-link"
+                  onClick={() => setShowForgotModal(true)}
+                >
+                  Forgot password?
+                </button>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="auth-submit-btn"
+            >
+              {loading ? (
+                <>
+                  <div className="spinner" />
+                  <span>Please wait...</span>
+                </>
+              ) : (
+                <>
+                  <span>{isLogin ? 'Login' : 'Create Account'}</span>
+                  <ArrowRight size={18} />
+                </>
+              )}
+            </button>
+          </form>
+          <p className="auth-security-note">Your health information is protected with secure authentication.</p>
+        </div>
+
+        <ForgotPasswordModal
+          isOpen={showForgotModal}
+          onClose={() => setShowForgotModal(false)}
+          onSendResetLink={(email) => showNotification('success', `Reset link sent to ${email}`)}
+        />
+      </div>
     </div>
   );
 }

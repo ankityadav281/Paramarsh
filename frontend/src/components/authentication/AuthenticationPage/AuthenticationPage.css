@@ -1,10 +1,18 @@
-.auth-wrapper {
+.auth-page-root {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fafc;
+  padding-top: 72px;
+}
+
+.auth-wrapper {
+  min-height: calc(100vh - 72px);
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem 1rem;
+  padding: 3.5rem 1.5rem 4rem;
   background-color: #f8fafc;
   background-image: 
     radial-gradient(at 15% 15%, rgba(191, 219, 254, 0.75) 0px, transparent 50%),
@@ -12,6 +20,7 @@
     radial-gradient(at 50% 85%, rgba(241, 245, 249, 0.95) 0px, transparent 60%);
   position: relative;
   overflow: hidden;
+  flex: 1;
 }
 
 .bg-ambient-orb {
