@@ -4,6 +4,7 @@ import AssistantSuggestedPrompts from '../AssistantSuggestedPrompts/AssistantSug
 import AssistantTypingIndicator from '../AssistantTypingIndicator/AssistantTypingIndicator';
 import AssistantInputBar from '../AssistantInputBar/AssistantInputBar';
 import FloatingActionButton from '../../common/FloatingActionButton/FloatingActionButton';
+import { apiUrl } from '../../../utils/api';
 import './HealthAssistantPage.css';
 
 export default function HealthAssistantPage({ currentUser, initialSession, onNavigateTab }) {
@@ -188,7 +189,7 @@ How else can I assist you today?`;
       let botResponseText = '';
 
       try {
-        const response = await fetch('http://localhost:5000/api/assistant/chat', {
+        const response = await fetch(apiUrl('/api/assistant/chat'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ messages: updatedWithUser })

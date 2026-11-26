@@ -1,11 +1,42 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const UserModel = require('../models/userModel');
+const { isDatabaseConfigured } = require('../config/db');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'paramarsh_super_secret_jwt_key_2026';
 
 // Fallback in-memory store in case MySQL is unreachable
 const fallbackMemoryUsers = [];
+
+function registerInMemory({ name, email, hashedPassword, role, specialization, licenseNumber }) {
+  const existing = fallbackMemoryUsers.find((u) => u.email === email);
+  if (existing) {
+    return { duplicate: true };
+  }
+
+  const memUser = {
+    id: fallbackMemoryUsers.length + 1,
+    name: name.trim(),
+    email,
+    password: hashedPassword,
+    role,
+    specialization: role === 'doctor' ? specialization : null,
+    licenseNumber: role === 'doctor' ? licenseNumber : null
+  };
+  fallbackMemoryUsers.push(memUser);
+
+  return {
+    duplicate: false,
+    user: {
+      id: memUser.id,
+      name: memUser.name,
+      email: memUser.email,
+      role: memUser.role,
+      specialization: memUser.specialization,
+      licenseNumber: memUser.licenseNumber
+    }
+  };
+}
 
 // ==========================================
 // REGISTER CONTROLLER
@@ -26,19 +57,45 @@ exports.register = async (req, res) => {
 
     let newUserId;
     let registeredUser;
+    let usedMemoryFallback = !isDatabaseConfigured();
 
-    try {
-      // 1. Check if user already exists in MySQL
-      const existingUser = await UserModel.findByEmail(normalizedEmail);
-      if (existingUser) {
-        return res.status(400).json({
-          success: false,
-          message: 'An account with this email already exists'
+    if (!usedMemoryFallback) {
+      try {
+        // 1. Check if user already exists in MySQL
+        const existingUser = await UserModel.findByEmail(normalizedEmail);
+        if (existingUser) {
+          return res.status(400).json({
+            success: false,
+            message: 'An account with this email already exists'
+          });
+        }
+
+        // 2. Insert into MySQL
+        newUserId = await UserModel.create({
+          name,
+          email: normalizedEmail,
+          hashedPassword,
+          role,
+          specialization,
+          licenseNumber
         });
-      }
 
-      // 2. Insert into MySQL
-      newUserId = await UserModel.create({
+        registeredUser = {
+          id: newUserId,
+          name: name.trim(),
+          email: normalizedEmail,
+          role,
+          specialization: role === 'doctor' ? specialization : null,
+          licenseNumber: role === 'doctor' ? licenseNumber : null
+        };
+      } catch (dbError) {
+        console.warn('MySQL operation failed, utilizing fallback store:', dbError.message);
+        usedMemoryFallback = true;
+      }
+    }
+
+    if (usedMemoryFallback) {
+      const result = registerInMemory({
         name,
         email: normalizedEmail,
         hashedPassword,
@@ -46,46 +103,14 @@ exports.register = async (req, res) => {
         specialization,
         licenseNumber
       });
-
-      registeredUser = {
-        id: newUserId,
-        name: name.trim(),
-        email: normalizedEmail,
-        role,
-        specialization: role === 'doctor' ? specialization : null,
-        licenseNumber: role === 'doctor' ? licenseNumber : null
-      };
-    } catch (dbError) {
-      console.warn('MySQL operation failed, utilizing fallback store:', dbError.message);
-
-      // Fallback
-      const existing = fallbackMemoryUsers.find((u) => u.email === normalizedEmail);
-      if (existing) {
+      if (result.duplicate) {
         return res.status(400).json({
           success: false,
           message: 'An account with this email already exists'
         });
       }
-
-      const memUser = {
-        id: fallbackMemoryUsers.length + 1,
-        name: name.trim(),
-        email: normalizedEmail,
-        password: hashedPassword,
-        role,
-        specialization: role === 'doctor' ? specialization : null,
-        licenseNumber: role === 'doctor' ? licenseNumber : null
-      };
-      fallbackMemoryUsers.push(memUser);
-      newUserId = memUser.id;
-      registeredUser = {
-        id: memUser.id,
-        name: memUser.name,
-        email: memUser.email,
-        role: memUser.role,
-        specialization: memUser.specialization,
-        licenseNumber: memUser.licenseNumber
-      };
+      registeredUser = result.user;
+      newUserId = registeredUser.id;
     }
 
     // Generate JWT Token
@@ -97,7 +122,9 @@ exports.register = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Account registered successfully in MySQL database!',
+      message: usedMemoryFallback
+        ? 'Account registered successfully!'
+        : 'Account registered successfully in MySQL database!',
       token,
       user: registeredUser
     });
@@ -127,15 +154,16 @@ exports.login = async (req, res) => {
     const normalizedEmail = email.toLowerCase().trim();
     let user = null;
 
-    try {
-      // Find from MySQL
-      user = await UserModel.findByEmail(normalizedEmail);
-    } catch (dbError) {
-      console.warn('MySQL lookup failed, checking fallback store:', dbError.message);
-      user = fallbackMemoryUsers.find((u) => u.email === normalizedEmail);
+    if (isDatabaseConfigured()) {
+      try {
+        // Find from MySQL
+        user = await UserModel.findByEmail(normalizedEmail);
+      } catch (dbError) {
+        console.warn('MySQL lookup failed, checking fallback store:', dbError.message);
+      }
     }
 
-    // MySQL may recover after a user registered while it was offline.
+    // MySQL may be unconfigured or recover after a user registered while it was offline.
     if (!user) {
       user = fallbackMemoryUsers.find((u) => u.email === normalizedEmail);
     }
@@ -190,7 +218,22 @@ exports.login = async (req, res) => {
 // ==========================================
 exports.getDoctors = async (req, res) => {
   try {
-    const doctors = await UserModel.getAllDoctors();
+    let doctors = [];
+    if (isDatabaseConfigured()) {
+      try {
+        doctors = await UserModel.getAllDoctors();
+      } catch (dbError) {
+        console.warn('Fetch doctors from MySQL failed, using fallback store:', dbError.message);
+        doctors = fallbackMemoryUsers
+          .filter((u) => u.role === 'doctor')
+          .map(({ password: _pw, ...doc }) => doc);
+      }
+    } else {
+      doctors = fallbackMemoryUsers
+        .filter((u) => u.role === 'doctor')
+        .map(({ password: _pw, ...doc }) => doc);
+    }
+
     return res.status(200).json({
       success: true,
       doctors

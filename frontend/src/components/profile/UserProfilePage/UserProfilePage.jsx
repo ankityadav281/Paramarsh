@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ProfileAvatarSection from '../ProfileAvatarSection/ProfileAvatarSection';
 import DoctorProfileToggleFields from '../DoctorProfileToggleFields/DoctorProfileToggleFields';
+import { apiUrl } from '../../../utils/api';
 import './UserProfilePage.css';
 
 export default function UserProfilePage({ currentUser, onUpdateUser }) {
@@ -139,7 +140,7 @@ export default function UserProfilePage({ currentUser, onUpdateUser }) {
 
     // Try backend sync if available
     try {
-      await fetch('http://localhost:5000/api/user/profile', {
+      await fetch(apiUrl('/api/user/profile'), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updated)

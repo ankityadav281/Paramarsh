@@ -6,6 +6,7 @@ import AuthenticationTabs from '../AuthenticationTabs/AuthenticationTabs';
 import PasswordStrengthIndicator from '../PasswordStrengthIndicator/PasswordStrengthIndicator';
 import DoctorRegistrationFields from '../DoctorRegistrationFields/DoctorRegistrationFields';
 import ForgotPasswordModal from '../ForgotPasswordModal/ForgotPasswordModal';
+import { apiUrl } from '../../../utils/api';
 import './AuthenticationPage.css';
 
 export default function AuthenticationPage({ initialMode = 'login', onAuthSuccess }) {
@@ -87,9 +88,9 @@ export default function AuthenticationPage({ initialMode = 'login', onAuthSucces
     setLoading(true);
 
     try {
-      const endpoint = isLogin 
-        ? 'http://localhost:5000/api/auth/login' 
-        : 'http://localhost:5000/api/auth/register';
+      const endpoint = isLogin
+        ? apiUrl('/api/auth/login')
+        : apiUrl('/api/auth/register');
 
       const chosenSpec = formData.specialization === 'Other' ? formData.customSpecialization : formData.specialization;
 

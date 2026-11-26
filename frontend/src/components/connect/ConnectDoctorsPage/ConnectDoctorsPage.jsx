@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { MessageSquare, Clock } from 'lucide-react';
 import DoctorSearchHeader from '../DoctorSearchHeader/DoctorSearchHeader';
 import DoctorDirectoryCard from '../DoctorDirectoryCard/DoctorDirectoryCard';
+import { apiUrl } from '../../../utils/api';
 import './ConnectDoctorsPage.css';
 
 const DEFAULT_SPECIALIZATIONS = [
@@ -31,7 +32,7 @@ export default function ConnectDoctorsPage({ currentUser, onStartChat }) {
       let fetchedDocs = [];
 
       try {
-        const res = await fetch('http://localhost:5000/api/auth/doctors');
+        const res = await fetch(apiUrl('/api/auth/doctors'));
         if (res.ok) {
           const data = await res.json();
           if (data.doctors && Array.isArray(data.doctors)) {
